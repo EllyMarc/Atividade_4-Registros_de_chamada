@@ -4,7 +4,8 @@ Aplicativo Android desenvolvido em Java para registro e gerenciamento de chamada
 
 ## Sobre o projeto
 
-O Registro de Chamadas é um aplicativo que permite identificar e armazenar números de telefone que realizam chamadas recebidas, mantendo um histórico com a quantidade de ligações de cada número. O usuário também pode editar os nomes dos contatos e gerenciar os registros.
+O Registro de Chamadas é um aplicativo que permite identificar e armazenar números de telefone que realizam chamadas recebidas, mantendo um histórico com a quantidade de ligações de cada número. O usuário também pode editar os nomes dos contatos e gerenciar os registros.\
+[Assistir a demonstração](COLE_AQUI_O_LINK_DO_YOUTUBE)
 
 ## Funcionalidades
 
