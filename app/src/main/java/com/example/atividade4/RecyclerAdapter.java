@@ -29,8 +29,7 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_contato, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_contato, parent, false);
 
         return new ViewHolder(view);
     }

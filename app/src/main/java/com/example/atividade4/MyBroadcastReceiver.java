@@ -19,22 +19,15 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
 
         if (TelephonyManager.ACTION_PHONE_STATE_CHANGED.equals(intent.getAction())) {
-
             String estado = intent.getStringExtra(TelephonyManager.EXTRA_STATE);
-
-            // Verifica se o telefone está recebendo uma chamada
             if (TelephonyManager.EXTRA_STATE_RINGING.equals(estado)) {
 
-                // não permite registrar a mesma chamada mais de uma vez
                 if (chamadaRegistrada) {
                     return;
                 }
 
                 chamadaRegistrada = true;
-
-                String numeroTel = intent.getStringExtra(
-                        TelephonyManager.EXTRA_INCOMING_NUMBER
-                );
+                String numeroTel = intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER);
 
                 if (numeroTel == null || numeroTel.isEmpty()) {
                     Log.w(TAG, "Número da chamada não identificado");
@@ -46,7 +39,6 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
                 DbHelper dbHelper = new DbHelper(context);
                 dbHelper.registroChamada(numeroTel);
 
-                // Avisa que a lista precisa ser atualizada
                 Intent updateIntent = new Intent(ACAO_ATUALIZAR_LISTA);
                 updateIntent.setPackage(context.getPackageName());
                 context.sendBroadcast(updateIntent);
@@ -54,8 +46,6 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
                 Log.d(TAG, "Lista de contatos atualizada");
 
             } else if (TelephonyManager.EXTRA_STATE_IDLE.equals(estado)) {
-
-                // Libera o registro para a próxima chamada
                 chamadaRegistrada = false;
             }
         }

@@ -32,24 +32,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         recyclerContatos = findViewById(R.id.recycler_contatos);
-
         dbHelper = new DbHelper(this);
-
         listaChamadas = new ArrayList<>();
-
-        recyclerContatos.setLayoutManager(
-                new LinearLayoutManager(this)
-        );
-
-        adapter = new RecyclerAdapter(
-                listaChamadas,
-                new RecyclerAdapter.OnItemClickListener() {
-
+        recyclerContatos.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new RecyclerAdapter(listaChamadas, new RecyclerAdapter.OnItemClickListener() {
                     @Override
                     public void onEditar(ChamadaRecebida chamada) {
                         editarContato(chamada);
                     }
-
                     @Override
                     public void onExcluir(ChamadaRecebida chamada) {
                         excluirContato(chamada);
@@ -58,35 +48,25 @@ public class MainActivity extends AppCompatActivity {
         );
 
         recyclerContatos.setAdapter(adapter);
-
         carregarContatos();
-
         solicitarAutorizacao();
     }
 
     private void solicitarAutorizacao() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-
             RoleManager roleManager = getSystemService(RoleManager.class);
 
-            if (roleManager != null &&
-                    !roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)) {
+            if (roleManager != null && !roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)) {
 
-                Intent intent = roleManager.createRequestRoleIntent(
-                        RoleManager.ROLE_CALL_SCREENING
-                );
-
+                Intent intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING);
                 startActivityForResult(intent, CODIGO_AUTORIZACAO);
+
             }
 
         } else {
 
-            Toast.makeText(
-                    this,
-                    "Identificação de chamadas não disponível nesta versão.",
-                    Toast.LENGTH_LONG
-            ).show();
+            Toast.makeText(this, "Identificação de chamadas não disponível nesta versão.", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -103,18 +83,11 @@ public class MainActivity extends AppCompatActivity {
                 if (roleManager != null &&
                         roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)) {
 
-                    Toast.makeText(
-                            this,
-                            "Autorização concedida!",
-                            Toast.LENGTH_SHORT
-                    ).show();
+                    Toast.makeText(this, "Autorização concedida!", Toast.LENGTH_SHORT).show();
 
                 } else {
 
-                    Toast.makeText(
-                            this,
-                            "Autorização não concedida.",
-                            Toast.LENGTH_SHORT
+                    Toast.makeText(this, "Autorização não concedida.", Toast.LENGTH_SHORT
                     ).show();
                 }
             }
@@ -152,26 +125,14 @@ public class MainActivity extends AppCompatActivity {
 
                         if (!novoNome.isEmpty()) {
 
-                            dbHelper.updateNome(
-                                    chamada.getId(),
-                                    novoNome
-                            );
-
+                            dbHelper.updateNome(chamada.getId(), novoNome);
                             carregarContatos();
 
-                            Toast.makeText(
-                                    MainActivity.this,
-                                    "Contato atualizado!",
-                                    Toast.LENGTH_SHORT
-                            ).show();
+                            Toast.makeText(MainActivity.this, "Contato atualizado!", Toast.LENGTH_SHORT).show();
 
                         } else {
 
-                            Toast.makeText(
-                                    MainActivity.this,
-                                    "Digite um nome.",
-                                    Toast.LENGTH_SHORT
-                            ).show();
+                            Toast.makeText(MainActivity.this, "Digite um nome.", Toast.LENGTH_SHORT).show();
                         }
                     }
                 });
@@ -192,16 +153,10 @@ public class MainActivity extends AppCompatActivity {
                 new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-
                         dbHelper.deleteChamada(chamada.getId());
-
                         carregarContatos();
 
-                        Toast.makeText(
-                                MainActivity.this,
-                                "Contato excluído!",
-                                Toast.LENGTH_SHORT
-                        ).show();
+                        Toast.makeText(MainActivity.this, "Contato excluído!", Toast.LENGTH_SHORT).show();
                     }
                 });
 

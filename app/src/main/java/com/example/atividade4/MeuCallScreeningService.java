@@ -10,27 +10,17 @@ public class MeuCallScreeningService extends CallScreeningService {
     @Override
     public void onScreenCall(Call.Details callDetails) {
 
-        if (callDetails.getCallDirection()
-                != Call.Details.DIRECTION_INCOMING) {
+        if (callDetails.getCallDirection() != Call.Details.DIRECTION_INCOMING) {
             return;
         }
 
-        // Permite a chamada normalmente
-        CallResponse response = new CallResponse.Builder()
-                .setDisallowCall(false)
-                .setRejectCall(false)
-                .setSilenceCall(false)
-                .setSkipCallLog(false)
-                .setSkipNotification(false)
-                .build();
+        CallResponse response = new CallResponse.Builder().setDisallowCall(false).setRejectCall(false).setSilenceCall(false).setSkipCallLog(false).setSkipNotification(false).build();
 
         respondToCall(callDetails, response);
 
-        // Recupera o número recebido
         Uri identificador = callDetails.getHandle();
 
-        if (identificador == null ||
-                !PhoneAccount.SCHEME_TEL.equals(identificador.getScheme())) {
+        if (identificador == null || !PhoneAccount.SCHEME_TEL.equals(identificador.getScheme())) {
             return;
         }
 
@@ -40,7 +30,6 @@ public class MeuCallScreeningService extends CallScreeningService {
             return;
         }
 
-        // Salva a chamada no banco de dados
         DbHelper dbHelper = new DbHelper(this);
         dbHelper.registroChamada(numero);
     }
