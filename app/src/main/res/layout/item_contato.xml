@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:background="#FFFFFF"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/img_perfil"
+        android:layout_width="78dp"
+        android:layout_height="75dp"
+        android:background="#DDDDDD"
+        android:contentDescription="Foto padrão do contato"
+        android:padding="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_launcher_foreground" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_nome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nome do contato"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/text_numero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Número"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/text_qntLigacoes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ligações: 0"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnEditar"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_marginTop="2pt"
+                android:background="?attr/selectableItemBackground"
+                android:contentDescription="Editar contato"
+                android:src="@android:drawable/ic_menu_edit" />
+
+            <ImageButton
+                android:id="@+id/btnExcluir"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_marginTop="2pt"
+                android:background="?attr/selectableItemBackground"
+                android:contentDescription="Excluir contato"
+                android:src="@android:drawable/ic_menu_delete" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
